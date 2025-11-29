@@ -1,0 +1,47 @@
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-4 mb-4" *ngFor="let p of productos">
+            <div class="card h-100 shadow-sm product-card" (click)="abrirModal(p)">
+                <div class="ratio ratio-1x1">
+                    <img [src]="p.img" class="card-img-top" />
+                </div>
+                <div class="card-body">
+                    <h5>{{ p.nombre }}</h5>
+                    <p>{{ p.descripcionCorta }}</p>
+                    <div class="fw-bold fs-5">$ {{ p.precio.toLocaleString() }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade show" tabindex="-1" *ngIf="showModal" style="display:block; background:rgba(0,0,0,0.5)">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">{{ selectedProducto?.nombre }}</h5>
+                <button type="button" class="btn-close" (click)="cerrarModal()"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <img [src]="selectedProducto?.img" class="w-100 mb-3 rounded modal-img ">
+
+                <p>{{ selectedProducto?.descripcionLarga }}</p>
+
+                <div class="fs-3 fw-bold mt-3">
+                    $ {{ selectedProducto?.precio }}
+                </div>
+            </div>
+
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" (click)="cerrarModal()">Close</button>
+            </div>
+
+        </div>
+    </div>
+</div>
